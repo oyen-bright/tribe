@@ -1,58 +1,51 @@
 import Link from "next/link";
 import { ArrowRightIcon } from "@/components/icons/Icons";
 
-const recipients = [
-  { initials: "NG", name: "Lagos, Nigeria", currency: "NGN", amount: "120,500" },
-  { initials: "CA", name: "Toronto, Canada", currency: "CAD", amount: "960.00" },
-  { initials: "AU", name: "Sydney, Australia", currency: "AUD", amount: "1,240.50" },
-];
-
 export default function SendMoneySection() {
   return (
-    <section className="bg-white py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center">
-          <div className="rounded-3xl bg-indigo-600 p-10 text-white sm:p-14">
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              Send money to anyone, anywhere
-            </h2>
-            <p className="mt-4 text-base leading-7 text-indigo-100">
-              Move money between countries in seconds with transparent,
-              competitive rates and no hidden fees.
+    <section className="bg-white py-20">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <h2 className="text-center text-3xl font-semibold tracking-tight text-[#190a33] sm:text-4xl">
+          Fast and secure global payments
+        </h2>
+
+        <div className="mt-12 grid gap-6 sm:grid-cols-2">
+          <div className="rounded-3xl bg-[#ec4ea0] p-8 text-white sm:p-10">
+            <h3 className="text-xl font-semibold">For Individuals</h3>
+            <p className="mt-2 max-w-xs text-sm leading-6 text-white/80">
+              Send money to family and friends in over 150 countries, and
+              receive money like a local.
             </p>
             <Link
-              href="/sign-up"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-indigo-700 transition-colors hover:bg-indigo-50"
+              href="/personal"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#190a33] transition-colors hover:bg-white/90"
             >
-              Start sending
+              Discover
               <ArrowRightIcon className="h-4 w-4" />
             </Link>
+            <div className="mt-8 flex items-center gap-3">
+              <span className="h-16 w-12 rounded-xl bg-white/15" />
+              <span className="h-20 w-14 rounded-xl bg-white/25" />
+            </div>
           </div>
 
-          <div className="space-y-4">
-            {recipients.map((recipient) => (
-              <div
-                key={recipient.name}
-                className="flex items-center justify-between rounded-2xl border border-slate-100 bg-slate-50 p-5"
-              >
-                <div className="flex items-center gap-4">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-indigo-100 text-sm font-semibold text-indigo-700">
-                    {recipient.initials}
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-slate-900">
-                      {recipient.name}
-                    </p>
-                    <p className="text-xs text-slate-500">
-                      Transfer completed
-                    </p>
-                  </div>
-                </div>
-                <p className="text-sm font-semibold text-slate-900">
-                  {recipient.currency} {recipient.amount}
-                </p>
-              </div>
-            ))}
+          <div className="rounded-3xl bg-[#190a33] p-8 text-white sm:p-10">
+            <h3 className="text-xl font-semibold">For Businesses</h3>
+            <p className="mt-2 max-w-xs text-sm leading-6 text-white/60">
+              Send payments, pay your team, and collect money from clients in
+              150+ countries without the complexity.
+            </p>
+            <Link
+              href="/business"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#ec4ea0] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#d63d8d]"
+            >
+              Discover
+              <ArrowRightIcon className="h-4 w-4" />
+            </Link>
+            <div className="mt-8 flex items-center gap-3">
+              <span className="h-16 w-12 rounded-xl bg-white/10" />
+              <span className="h-20 w-14 rounded-xl bg-white/15" />
+            </div>
           </div>
         </div>
       </div>

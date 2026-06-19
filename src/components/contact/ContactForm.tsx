@@ -6,7 +6,8 @@ interface FormState {
   firstName: string;
   lastName: string;
   email: string;
-  company: string;
+  phone: string;
+  product: "Personal" | "Business";
   message: string;
 }
 
@@ -14,7 +15,8 @@ const initialState: FormState = {
   firstName: "",
   lastName: "",
   email: "",
-  company: "",
+  phone: "",
+  product: "Personal",
   message: "",
 };
 
@@ -38,15 +40,15 @@ export default function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-8 text-center">
-        <h3 className="text-xl font-semibold text-zinc-950">Thank you!</h3>
-        <p className="mt-2 text-zinc-600">
+      <div className="rounded-2xl bg-[#f4f3f7] p-8 text-center">
+        <h3 className="text-xl font-semibold text-[#190a33]">Thank you!</h3>
+        <p className="mt-2 text-[#190a33]/60">
           We&apos;ve received your message and will get back to you shortly.
         </p>
         <button
           type="button"
           onClick={() => setSubmitted(false)}
-          className="mt-6 inline-flex h-11 items-center justify-center rounded-full bg-zinc-950 px-6 text-sm font-medium text-white transition-colors hover:bg-zinc-800"
+          className="mt-6 inline-flex h-11 items-center justify-center rounded-full bg-[#190a33] px-6 text-sm font-medium text-white transition-colors hover:bg-[#2c1854]"
         >
           Send another message
         </button>
@@ -58,10 +60,7 @@ export default function ContactForm() {
     <form onSubmit={handleSubmit} className="flex flex-col gap-5">
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="flex flex-col gap-1.5">
-          <label
-            htmlFor="firstName"
-            className="text-sm font-medium text-zinc-700"
-          >
+          <label htmlFor="firstName" className="text-sm font-medium text-[#190a33]/70">
             First name
           </label>
           <input
@@ -71,15 +70,12 @@ export default function ContactForm() {
             required
             value={form.firstName}
             onChange={handleChange}
-            placeholder="Jane"
-            className="h-11 rounded-lg border border-zinc-300 bg-white px-4 text-sm text-zinc-950 placeholder:text-zinc-400 outline-none transition-colors focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950"
+            placeholder="John"
+            className="h-11 rounded-lg border border-[#190a33]/15 bg-white px-4 text-sm text-[#190a33] placeholder:text-[#190a33]/35 outline-none transition-colors focus:border-[#190a33]"
           />
         </div>
         <div className="flex flex-col gap-1.5">
-          <label
-            htmlFor="lastName"
-            className="text-sm font-medium text-zinc-700"
-          >
+          <label htmlFor="lastName" className="text-sm font-medium text-[#190a33]/70">
             Last name
           </label>
           <input
@@ -90,14 +86,14 @@ export default function ContactForm() {
             value={form.lastName}
             onChange={handleChange}
             placeholder="Doe"
-            className="h-11 rounded-lg border border-zinc-300 bg-white px-4 text-sm text-zinc-950 placeholder:text-zinc-400 outline-none transition-colors focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950"
+            className="h-11 rounded-lg border border-[#190a33]/15 bg-white px-4 text-sm text-[#190a33] placeholder:text-[#190a33]/35 outline-none transition-colors focus:border-[#190a33]"
           />
         </div>
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="email" className="text-sm font-medium text-zinc-700">
-          Email
+        <label htmlFor="email" className="text-sm font-medium text-[#190a33]/70">
+          Email address
         </label>
         <input
           id="email"
@@ -106,53 +102,80 @@ export default function ContactForm() {
           required
           value={form.email}
           onChange={handleChange}
-          placeholder="jane@company.com"
-          className="h-11 rounded-lg border border-zinc-300 bg-white px-4 text-sm text-zinc-950 placeholder:text-zinc-400 outline-none transition-colors focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950"
+          placeholder="Enter your email"
+          className="h-11 rounded-lg border border-[#190a33]/15 bg-white px-4 text-sm text-[#190a33] placeholder:text-[#190a33]/35 outline-none transition-colors focus:border-[#190a33]"
         />
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label
-          htmlFor="company"
-          className="text-sm font-medium text-zinc-700"
-        >
-          Company
+        <label htmlFor="phone" className="text-sm font-medium text-[#190a33]/70">
+          Phone number
         </label>
-        <input
-          id="company"
-          name="company"
-          type="text"
-          value={form.company}
-          onChange={handleChange}
-          placeholder="Company name"
-          className="h-11 rounded-lg border border-zinc-300 bg-white px-4 text-sm text-zinc-950 placeholder:text-zinc-400 outline-none transition-colors focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950"
-        />
+        <div className="flex items-stretch overflow-hidden rounded-lg border border-[#190a33]/15">
+          <span className="flex items-center gap-1 border-r border-[#190a33]/15 bg-[#f4f3f7] px-3 text-sm text-[#190a33]/70">
+            US
+          </span>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            value={form.phone}
+            onChange={handleChange}
+            placeholder="+1 (555) 000-0000"
+            className="h-11 w-full bg-white px-4 text-sm text-[#190a33] placeholder:text-[#190a33]/35 outline-none"
+          />
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <span className="text-sm font-medium text-[#190a33]/70">
+          Which products are you considering?
+        </span>
+        <div className="flex gap-3">
+          {(["Personal", "Business"] as const).map((option) => (
+            <label
+              key={option}
+              className={`flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium ${
+                form.product === option
+                  ? "border-[#ec4ea0] bg-[#ec4ea0]/10 text-[#ec4ea0]"
+                  : "border-[#190a33]/15 text-[#190a33]/60"
+              }`}
+            >
+              <input
+                type="radio"
+                name="product"
+                value={option}
+                checked={form.product === option}
+                onChange={() => setForm((prev) => ({ ...prev, product: option }))}
+                className="accent-[#ec4ea0]"
+              />
+              {option}
+            </label>
+          ))}
+        </div>
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label
-          htmlFor="message"
-          className="text-sm font-medium text-zinc-700"
-        >
+        <label htmlFor="message" className="text-sm font-medium text-[#190a33]/70">
           Message
         </label>
         <textarea
           id="message"
           name="message"
           required
-          rows={5}
+          rows={4}
           value={form.message}
           onChange={handleChange}
-          placeholder="Tell us how we can help..."
-          className="resize-none rounded-lg border border-zinc-300 bg-white px-4 py-3 text-sm text-zinc-950 placeholder:text-zinc-400 outline-none transition-colors focus:border-zinc-950 focus:ring-1 focus:ring-zinc-950"
+          placeholder="Your message here..."
+          className="resize-none rounded-lg border border-[#190a33]/15 bg-white px-4 py-3 text-sm text-[#190a33] placeholder:text-[#190a33]/35 outline-none transition-colors focus:border-[#190a33]"
         />
       </div>
 
       <button
         type="submit"
-        className="mt-2 inline-flex h-12 items-center justify-center rounded-full bg-zinc-950 px-6 text-sm font-medium text-white transition-colors hover:bg-zinc-800"
+        className="mt-2 inline-flex h-12 items-center justify-center rounded-full bg-[#ec4ea0] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#d63d8d]"
       >
-        Send message
+        Submit
       </button>
     </form>
   );

@@ -1,53 +1,77 @@
+import { CheckIcon } from "@/components/icons/Icons";
+
 const features = [
   {
-    title: "Real exchange rates",
+    title: "Manage your finances globally",
     description:
-      "Convert between currencies at the mid-market rate with no markup, so you always know what you're paying.",
+      "Access your account online, track balances, and move money across currencies effectively.",
   },
   {
-    title: "Local account details",
+    title: "Avoid unnecessary conversion costs",
     description:
-      "Get account numbers and routing details in major currencies to receive payments like a local.",
+      "Hold funds in different currencies and convert only when needed at competitive rates.",
   },
   {
-    title: "Spend anywhere",
+    title: "Secure and compliant infrastructure",
     description:
-      "Use your card to spend in any supported currency and we'll automatically convert at the best rate.",
+      "Your funds are protected with advanced security, encryption, and regulatory compliance.",
   },
-  {
-    title: "Instant transfers",
-    description:
-      "Move money between your currency balances instantly, with no waiting and no surprise fees.",
-  },
+];
+
+const floatingCards = [
+  { code: "USD", amount: "1,799.00", className: "left-0 top-4" },
+  { code: "SEK", amount: "10,280.00", className: "right-0 top-0" },
+  { code: "PHP", amount: "950.00", className: "left-8 bottom-6" },
+  { code: "GBP", amount: "1,820.00", className: "right-4 bottom-0" },
 ];
 
 export default function Features() {
   return (
-    <section className="bg-zinc-50 px-6 py-20 dark:bg-black">
+    <section className="bg-[#190a33] px-5 py-20 sm:px-8">
       <div className="mx-auto max-w-6xl">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-4xl">
-            Built for how money moves today
-          </h2>
-          <p className="mt-4 text-lg text-zinc-600 dark:text-zinc-400">
-            Everything you need to manage money across borders, in one
-            simple account.
-          </p>
-        </div>
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2">
-          {features.map((feature) => (
-            <div
-              key={feature.title}
-              className="rounded-2xl border border-zinc-200 bg-white p-8 dark:border-zinc-800 dark:bg-zinc-900"
-            >
-              <h3 className="text-xl font-semibold text-zinc-950 dark:text-zinc-50">
-                {feature.title}
-              </h3>
-              <p className="mt-3 text-zinc-600 dark:text-zinc-400">
-                {feature.description}
-              </p>
-            </div>
-          ))}
+        <p className="text-sm font-semibold text-[#ec4ea0]">3ribe</p>
+        <div className="grid gap-14 lg:grid-cols-2 lg:items-center">
+          <div>
+            <h2 className="mt-3 max-w-md text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+              Multi-currency accounts with global flexibility
+            </h2>
+
+            <ul className="mt-8 space-y-6">
+              {features.map((feature) => (
+                <li key={feature.title} className="flex gap-3">
+                  <CheckIcon className="mt-0.5 h-5 w-5 shrink-0 text-[#ec4ea0]" />
+                  <div>
+                    <p className="font-semibold text-white">{feature.title}</p>
+                    <p className="mt-1 text-sm leading-6 text-white/55">
+                      {feature.description}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="relative flex h-72 items-center justify-center">
+            <div className="h-56 w-56 rounded-full bg-[radial-gradient(circle,_rgba(236,78,160,0.25)_0%,_transparent_70%)]" />
+            {floatingCards.map((card) => (
+              <div
+                key={card.code}
+                className={`absolute flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-left shadow-xl ${card.className}`}
+              >
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#ec4ea0]/10 text-xs font-semibold text-[#ec4ea0]">
+                  {card.code.slice(0, 2)}
+                </span>
+                <div>
+                  <p className="text-xs font-semibold text-[#190a33]">
+                    {card.code}
+                  </p>
+                  <p className="text-[11px] text-[#190a33]/50">
+                    {card.amount}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
